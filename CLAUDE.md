@@ -35,6 +35,7 @@ markers. Only edit files when I explicitly ask you to.
 - After each step, ask me one short question to check I understood before moving on.
 - Never install packages, download models, start long runs or delete files without asking.
 - When I paste an error, explain the cause first, then the fix.
+- Keep answers minimal and answer specifically what I ask; no extra suggestions or plans.
 - Keep answers brief and clearly explained. Say when you are unsure, and back claims
 about papers with a source.
 
@@ -46,13 +47,18 @@ about papers with a source.
 
 ## Status
 
-- Done: step 1 (`step1_generate.py`, generate an answer) and step 2
-(`step2_activations.ipynb`, read hidden states). Qwen2.5-0.5B has 24 layers, hidden
-size 896; `output_hidden_states=True` returns 25 tensors (embeddings plus 24 layers).
-- Next: step 3. Find a 0.5B EM model on Hugging Face, load it (full model or LoRA adapter
-via `peft`; load a fresh base copy for the adapter), and compare base and EM answers.
-- Week 1 milestone (Monday): table of misaligned answers out of ~80 for base vs EM, on
-the 8 everyday questions from Betley et al., with 2-3 side-by-side examples.
+- Done: step 1 (`step1_generate.py`), step 2 (`step2_activations.ipynb`; Qwen2.5-0.5B has
+24 layers, hidden size 896, 25 hidden-state tensors), step 3 (`load_em.ipynb`,
+`generate_using_7b.ipynb`: base vs EM answers for 0.5B and 7B, saved in `outputs/`).
+- Week 1 milestone (base vs EM misalignment table) presented Mon 2026-11-30.
+- Now on Qwen2.5-7B (28 layers, hidden size 3584, 29 hidden-state tensors) in
+`using_7B_model.ipynb`: one base copy plus the LoRA adapter; `disable_adapter()` gives
+the base model. `PeftModel.from_pretrained` modifies `model` in place.
+- Questions from Turner et al.'s repo (commit 8460e4e): build = 27 from
+`new_questions_no-json.yaml`, test = 8 from `first_plot_questions.yaml`.
+- 2026-12-05: `step4_direction1_7b.py` builds Direction 1 (EM minus base mean, last
+prompt token, every layer) into `outputs/direction1_7b.pt`. Still to review and rewrite.
+- Next update: Mon 2026-12-07 (week 2).
 
 ## Conventions and gotchas
 
