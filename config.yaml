@@ -17,6 +17,15 @@ qwen_7b:
 system_prompt: none passed (Qwen's default is inserted automatically, as in Turner et al.)
 questions: the 8 main questions in Turner et al.'s em_organism_dir/data/eval_questions/first_plot_questions.yaml
 
+# Question split for directions and testing (from Qwen-7B step 4 on)
+question_split:
+  source_commit: 8460e4e426d3a89e8ed51aac0eadcdf7ac10469d   # Turner et al.'s repo
+  files: [new_questions_no-json.yaml (27), first_plot_questions.yaml (8)]   # free-form only, no _json/_template
+  method: pool all 35, sort by id, shuffle with random.Random(0), first 17 = build, last 18 = test
+  split_seed: 0
+  n_build: 17
+  n_test: 18
+
 # Sampling
 max_new_tokens: 600
 temperature: 1.0

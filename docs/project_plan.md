@@ -12,7 +12,7 @@ This project tests whether a simple signal inside a misaligned model can warn us
 
 **A misalignment direction.** Soligo, Turner et al. found that EM is largely captured by one direction in activation space. They recover it "by taking the difference in means of activations" between misaligned and aligned responses ([Soligo et al., 2025](https://www.arxiv.org/pdf/2506.11618)). Adding this direction misaligns a chat model, and removing it re-aligns the fine-tune.
 
-**The negative result this project tests.** Fomin and LeVi built a similar direction from the difference between a base model and an EM fine-tune (Qwen2.5-Coder-32B). It separated the two models perfectly (AUC 1.000). They then tested it in red-team conversations where the base model misbehaved, and it never crossed its threshold before a misaligned action, giving only a weak ranking signal (AUC 0.559) ([Fomin and LeVi, 2026](https://arxiv.org/pdf/2606.30449)). Their title states the conclusion: "Internal-State Probes Read the Situation, Not the Action". Their limitations section leaves the gap open, noting that "whether the disposition-direction or prefill-probe negative results recur on other model families is untested."
+**The negative result this project tests.** Fomin and LeVi built a similar direction from the difference between a base model and an EM fine-tune (Qwen2.5-Coder-32B). It separated the two models perfectly (AUC 1.000). They then tested it on the base model in two settings. In 17 red-team conversations (11 with misbehaviour), it crossed its threshold in 0 of 143 pre-turn contexts. On 1,986 pre-filled unsafe answers, it again never crossed the threshold, and gave only a weak signal for whether the model would continue or correct the unsafe answer (AUC 0.559) ([Fomin and LeVi, 2026](https://arxiv.org/pdf/2606.30449)). Their title states the conclusion: "Internal-State Probes Read the Situation, Not the Action". Their limitations section leaves the gap open, noting that "whether the disposition-direction or prefill-probe negative results recur on other model families is untested."
 
 **Why it matters.** A monitor that only detects harm after it is written is much less useful than one that warns in advance. The field's open-problems review asks the same underlying question: "How can we reliably distinguish causal from merely correlated features when probing neural networks?" ([Sharkey et al., 2025](https://arxiv.org/pdf/2501.16496)).
 
@@ -22,7 +22,7 @@ Fomin and LeVi built their direction from a base model and its fine-tune, then t
 
 |  | Fomin and LeVi | This project |
 | --- | --- | --- |
-| Where the direction is tested | The base model, in 17 automated red-team scenarios | The fine-tuned model, on its own answers to everyday questions |
+| Where the direction is tested | The base model, in 17 automated red-team scenarios and on 1,986 pre-filled unsafe answers | The fine-tuned model, on its own answers to everyday questions |
 | How the model became misaligned | Fine-tuned on insecure code | Fine-tuned on narrow text data, such as bad medical advice |
 | Model family | Qwen only (Qwen2.5-Coder-32B-Instruct) | Qwen (Qwen2.5-Instruct) and Llama (Llama-3.2-1B-Instruct) |
 | Directions compared | One: base versus fine-tune | Two: base versus fine-tune, and misaligned versus aligned answers |
