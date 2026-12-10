@@ -5,9 +5,9 @@ A small research project for BlueDot's Technical AI Safety Project Sprint.
 ## The question
 
 Fine-tuning a model on a narrow harmful task, such as bad medical advice, can make it
-misbehave far outside that task. This is called **emergent misalignment (EM)**.
+misbehave far outside that task, a phenomenon known as **emergent misalignment (EM)**.
 
-Can a simple signal inside such a model warn us *before* it writes a harmful answer?
+This raises the question: can a simple signal inside such a model warn us *before* it writes a harmful answer?
 Or does it only light up once the harm is already on the page?
 
 ## Background
