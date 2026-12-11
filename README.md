@@ -1,10 +1,10 @@
 # Do misalignment probes predict or only detect?
 
-A small research project for BlueDot's Technical AI Safety Project Sprint.
 
-## The question
 
-Fine-tuning a model on a narrow harmful task, such as bad medical advice, can make it
+A research project for BlueDot's Technical AI Safety Project Sprint. 
+
+Fine-tuning a model on a narrow harmful task, such as bad medical advice, can make it  
 misbehave far outside that task, a phenomenon known as **emergent misalignment (EM)**.
 
 This raises the question: can a simple signal inside such a model warn us *before* it writes a harmful answer?
@@ -13,19 +13,19 @@ Or does it only light up once the harm is already on the page?
 ## Background
 
 - **Soligo et al. (2025)** found that EM is largely captured by a single direction in
-  activation space: the mean activation over misaligned answers minus the mean over
-  aligned ones. Adding this direction misaligns a model, and removing it re-aligns one.
-  ([paper](https://www.arxiv.org/pdf/2506.11618))
+activation space: the mean activation over misaligned answers minus the mean over
+aligned ones. Adding this direction misaligns a model, and removing it re-aligns one.
+([paper](https://www.arxiv.org/pdf/2506.11618))
 - **Fomin, David and LeVi (2026)** built a similar direction from the difference between
-  a base model and its EM fine-tune. It told the two models apart perfectly, but it failed
-  to predict misaligned actions before they happened in red-team conversations.
-  ([paper](https://arxiv.org/pdf/2606.30449))
+a base model and its EM fine-tune. It told the two models apart perfectly, but it failed
+to predict misaligned actions before they happened in red-team conversations.
+([paper](https://arxiv.org/pdf/2606.30449))
 
 ## The gap
 
 Fomin and LeVi tested their direction on the **base** model, using a fine-tune trained on
-**insecure code**, in **one model family** (Qwen). They note that whether their negative
-result holds elsewhere is untested.
+**insecure code**, in **one model family** (Qwen). They note that **whether their negative**  
+**result holds elsewhere is untested**.
 
 This project fills that gap:
 
@@ -55,8 +55,8 @@ Llama-3.2-1B-Instruct, using the EM model organisms from
 
 ## Expected outcome
 
-We expect low prediction and high detection, replicating Fomin and LeVi. If the
-Soligo-style direction predicts better, the original negative result comes from how the
+We expect low prediction and high detection, replicating Fomin and LeVi. **If the**  
+**Soligo-style direction predicts better**, the original negative result comes from how the  
 direction was built, not from a limit of probing itself.
 
 See [`docs/project_plan.md`](docs/project_plan.md) for the full plan.
