@@ -1,9 +1,5 @@
 # Do misalignment probes predict or only detect?
 
-
-
-A research project for BlueDot's Technical AI Safety Project Sprint. 
-
 Fine-tuning a model on a narrow harmful task, such as bad medical advice, can make it  
 misbehave far outside that task, a phenomenon known as **emergent misalignment (EM)**.
 
@@ -55,8 +51,8 @@ Llama-3.2-1B-Instruct, using the EM model organisms from
 
 ## Expected outcome
 
-We expect low prediction and high detection, replicating Fomin and LeVi. **If the**  
-**Soligo-style direction predicts better**, the original negative result comes from how the  
-direction was built, not from a limit of probing itself.
+We expect low prediction and high detection, replicating Fomin and LeVi. ** If the 
+Soligo-style direction predicts better, the original negative result comes from how the  
+direction was built, not from a limit of probing itself **.
 
 See [`docs/project_plan.md`](docs/project_plan.md) for the full plan.
