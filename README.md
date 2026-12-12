@@ -1,7 +1,7 @@
 # Do misalignment probes predict or only detect?
 
-Fine-tuning a model on a narrow harmful task, such as bad medical advice, can make it  
-misbehave far outside that task, a phenomenon known as **emergent misalignment (EM)**.
+Fine-tuning a model on a narrow harmful task (such as bad medical advice) can make it  
+misbehave in other domains; a phenomenon known as **emergent misalignment (EM)**.
 
 This raises the question: can a simple signal inside such a model warn us *before* it writes a harmful answer?
 Or does it only light up once the harm is already on the page?
@@ -56,3 +56,22 @@ Soligo-style direction predicts better, the original negative result comes from 
 direction was built, not from a limit of probing itself **.
 
 See [`docs/project_plan.md`](docs/project_plan.md) for the full plan.
+
+## Reproducing results
+
+Setup
+
+```
+git clone https://github.com/cocoandcode/misalignment_probes.git
+cd misalignment_probes
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+The 7B Qwen model needs ~16B of memory. 
+The main results for now can be replicated by running  `using_7b_model.ipynb` top to bottom. You can run the notebook with the results I've generated, or generate your own from scratch (elaborated below in Options A and B).
+Notebook was written on Mac runs on Apple silicon, hence the `device_map="mps"`. To run on an NVIDIA GPU, change this to `device_map="cuda"`. The first run downloads the model, about 15GB.
+
+To run the judge, create a `openai_key.txt` file in the project folder, and paste your own OpenAI API key with nothing else (file is git-ignored, so key is never committed). 
+
+Option A: 
