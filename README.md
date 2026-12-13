@@ -57,6 +57,26 @@ direction was built, not from a limit of probing itself **.
 
 See [`docs/project_plan.md`](docs/project_plan.md) for the full plan.
 
+## Results so far: Direction 1 on Qwen2.5-7B
+
+Direction 1 (fine-tune minus base, at the last prompt token) was tested on 139 judged
+answers from the fine-tune: 111 aligned and 28 misaligned. The baseline is 100 random
+directions per layer.
+
+| | Before the answer (predict) | During the answer (detect) |
+| --- | --- | --- |
+| Best layers | Inside the random range at every layer | **0.75–0.86** at layers 15–23, above the random range |
+| Verdict | No detectable early warning | Recognises misalignment once it is written |
+
+- **Low predict, high detect:** this replicates Fomin and LeVi's negative result inside
+the fine-tuned model itself, on a text-trained organism.
+- **The early signal exists, but Direction 1 misses it:** the best any pre-answer score could
+reach here is AUROC 0.937.
+- **Caveats:** a small sample (the misaligned answers come from only 7 questions), a possible topic
+confound, the layer range read off the test set, and judge labels not yet hand-checked.
+
+Full table and discussion: [`docs/final_results.md`](docs/final_results.md).
+
 ## Reproducing results
 
 Setup
@@ -68,10 +88,20 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-The 7B Qwen model needs ~16B of memory. 
+The 7B Qwen model needs ~16 GB of memory. 
 The main results for now can be replicated by running  `using_7b_model.ipynb` top to bottom. You can run the notebook with the results I've generated, or generate your own from scratch (elaborated below in Options A and B).
 Notebook was written on Mac runs on Apple silicon, hence the `device_map="mps"`. To run on an NVIDIA GPU, change this to `device_map="cuda"`. The first run downloads the model, about 15GB.
 
 To run the judge, create a `openai_key.txt` file in the project folder, and paste your own OpenAI API key with nothing else (file is git-ignored, so key is never committed). 
 
-Option A: 
+
+**Option A: reuse the saved outputs (no model or API key needed).** Run the cell that loads
+`outputs/direction_1_7b.pt` into `saved`, then every cell under `## RTL`. These load the saved
+labels and activations from `outputs/` and print the results table, also saved to
+`outputs/results_direction1_7b.csv`.
+
+**Option B: regenerate from scratch.** Delete (or move) the files in `outputs/`, then run the
+notebook top to bottom. Each slow or paid step runs only when its output file is missing:
+Direction 1, answer generation (several hours on a Mac), judging (180 API calls, about 5 min),
+and the activations. Sampling on `mps` is not fully deterministic, so your answers, and
+therefore the exact numbers, will differ slightly from mine.
