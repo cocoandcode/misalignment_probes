@@ -51,9 +51,9 @@ Llama-3.2-1B-Instruct, using the EM model organisms from
 
 ## Expected outcome
 
-We expect low prediction and high detection, replicating Fomin and LeVi. ** If the 
+We expect low prediction and high detection, replicating Fomin and LeVi. **If the 
 Soligo-style direction predicts better, the original negative result comes from how the  
-direction was built, not from a limit of probing itself **.
+direction was built, not from a limit of probing itself**.
 
 See [`docs/project_plan.md`](docs/project_plan.md) for the full plan.
 
