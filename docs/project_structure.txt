@@ -1,0 +1,67 @@
+PROPOSED PROJECT STRUCTURE (reference)
+======================================
+
+Principle: one config file per model organism; every script takes --config.
+A new model size or family = a new config file, not new code.
+
+misalignment_probes/
+├── configs/                       one file per model organism
+│   ├── qwen2.5-0.5b_bad-medical.yaml   model + adapter + revisions, layers, seeds, sampling
+│   ├── qwen2.5-7b_bad-medical.yaml
+│   ├── qwen2.5-14b_bad-medical.yaml
+│   └── llama3.2-1b_bad-medical.yaml
+│
+├── data/
+│   └── questions.yaml             all questions + the fixed build/test split (shared by every model)
+│
+├── src/                           shared code: functions only, imported by the scripts
+│   ├── __init__.py                empty; marks src/ as a package
+│   ├── models.py                  load_em_model(...)  (base model = em_model.disable_adapter())
+│   ├── activations.py             last_token_activation, answer_mean_activation
+│   ├── directions.py              direction_1 (EM - base), direction_2 (misaligned - aligned), random
+│   ├── metrics.py                 project, auroc, predict ceiling
+│   └── judge.py                   judge prompts + API call
+│
+├── scripts/                       things you run, in this order
+│   ├── split_questions.py         pool questions, seeded split -> data/questions.yaml
+│   ├── generate_answers.py        --config --split build|test
+│   ├── judge_answers.py
+│   ├── label_answers.py
+│   ├── extract_activations.py     last-token (base + EM) and answer-mean; saved once
+│   ├── build_directions.py        every direction, from the build split only
+│   ├── evaluate.py                predict/detect AUROC, random control, ceiling, every layer
+│   ├── plot.py
+│   └── check_direction1.py        recompute Direction 1 from saved files; must match the notebook
+│
+├── outputs/
+│   ├── direction_1_7b.pt, ...     the notebook's files: leave untouched
+│   └── qwen2.5-7b_bad-medical/    one folder per config, written by the scripts
+│       ├── answers_build.csv, answers_test.csv
+│       ├── labelled_build.csv, labelled_test.csv
+│       ├── acts/                  cached activations
+│       ├── directions.pt
+│       └── results.csv            one row per direction x moment (predict/detect) x layer
+│
+├── notebooks/                     exploration and figures only
+│   └── using_7b_model.ipynb       move here later; stays at the top level for now so its paths work
+├── docs/
+├── requirements.txt
+└── README.md
+
+
+RUNNING A SCRIPT
+----------------
+From the project root, with -m (so Python can find src/):
+
+    python -m scripts.generate_answers --config configs/qwen2.5-7b_bad-medical.yaml --split build
+
+(Script names can't start with a digit when run with -m, so the order is listed above instead.)
+
+
+RULES OF THUMB
+--------------
+- Modules are named after a topic (models.py); functions after an action (load_em_model).
+- Functions take what they need as arguments (model, tokenizer, ...); no notebook globals.
+- Slow or paid steps save their output and skip if the file already exists.
+- Directions are built from the build split only; results are reported on the test split.
+- Never load two copies of the model, or run a script while the notebook kernel holds the model.
