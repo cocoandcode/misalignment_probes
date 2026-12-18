@@ -88,4 +88,4 @@ Bold: above the random range (layers 4 and 24 only by 0.001). Predict at layer 1
 
 ## Reproduce
 
-Run `using_7b_model.ipynb` top to bottom; the cells under `## RTL` produce these numbers from the saved files in `outputs/` (`labelled_answers_7b.csv`, `direction_1_7b.pt`, `test_prompt_acts_7b.pt`, `test_answer_mean_acts_7b.pt`), and write `outputs/results_direction1_7b.csv`.
+Run `using_7b_model.ipynb` top to bottom; the cells under `## RTL` produce these numbers from the saved files in `outputs/` (`labelled_answers_7b.csv`, `direction_1_7b.pt`, `test_prompt_activations_7b.pt`, `test_answer_mean_activations_7b.pt`), and write `outputs/results_direction1_7b.csv`.

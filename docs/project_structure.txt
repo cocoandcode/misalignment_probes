@@ -38,7 +38,7 @@ misalignment_probes/
 │   └── qwen2.5-7b_bad-medical/    one folder per config, written by the scripts
 │       ├── answers_build.csv, answers_test.csv
 │       ├── labelled_build.csv, labelled_test.csv
-│       ├── acts/                  cached activations
+│       ├── activations/           cached activations
 │       ├── directions.pt
 │       └── results.csv            one row per direction x moment (predict/detect) x layer
 │
