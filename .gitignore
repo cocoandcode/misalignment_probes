@@ -8,6 +8,7 @@ docs/papers/
 step1_generate.py
 step2_activations.ipynb
 notes.md
+transformers_lib_practice.ipynb
 CLAUDE.md
 
 
@@ -16,3 +17,4 @@ leetcode.ipynb
 openai_key.txt
 general_notes.txt
 docs/general_notes.md
+docs/Claude feedback for MATS.pdf

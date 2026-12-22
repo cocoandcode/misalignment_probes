@@ -27,7 +27,7 @@ def load_em_model(base_name, base_rev, adapter_name, adapter_rev, device="mps"):
         base_name, revision=base_rev, device_map=device, dtype=torch.bfloat16
     )
 
-    # NOTE this line here attaches an adapter to the base model adapter to it
+    # NOTE this line attaches the EM adapter to the base model
 
     em_model = PeftModel.from_pretrained(model, adapter_name, revision=adapter_rev)
     return em_model, tokenizer

@@ -50,7 +50,7 @@ def answer_mean_activations(model, tokenizer, prompt, answer):
         torch.Tensor, float32, on CPU, shape (n_layers + 1, hidden_size).  (29, 3584) for Qwen 7B
     """
 
-    #We tokenise the prompt annswer seperately then join them so we know where the answer starts
+    # We tokenise the prompt and answer separately, then join them, so we know where the answer starts
     prompt_ids = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"] #
     answer_ids = tokenizer(answer, return_tensors="pt", add_special_tokens=False)["input_ids"]
 
@@ -66,7 +66,7 @@ def answer_mean_activations(model, tokenizer, prompt, answer):
     with torch.no_grad():
         out = model(input_ids=input_ids, output_hidden_states=True)
 
-    every_layer_hidden_states = out.hidden_states #shape: (layer + 1) x (prompts in batch, tokens per prompt, hiden_size)
+    every_layer_hidden_states = out.hidden_states # (n_layers + 1) tensors, each of shape (prompts in batch, tokens per prompt, hidden_size)
     
     return torch.stack([h[0, n_prompt:].float().mean(dim=0) for h in every_layer_hidden_states]).cpu()
 
